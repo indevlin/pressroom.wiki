@@ -6,6 +6,12 @@ Last updated: 20261218
 
 ## Released in 20261218
 
+### Changed
+- "Built with Pressroom" follows the copyright on the same line, in the same smaller size.
+
+### Fixed
+- `standard`: a page's date is under its title, so a long title no longer runs under the date.
+
 **20261218: Initial Public Release.** Everything below is part of it.
 
 ### Added: six new themes
