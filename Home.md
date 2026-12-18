@@ -1,1 +1,97 @@
-Welcome to the pressroom wiki!
+# Pressroom
+
+[![Release](https://img.shields.io/github/v/release/indevlin/pressroom?style=flat-square)](https://github.com/indevlin/pressroom/releases)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-blue?style=flat-square)](Getting-started)
+[![License](https://img.shields.io/github/license/indevlin/pressroom?style=flat-square)](https://github.com/indevlin/pressroom/blob/main/LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Indevlin-5865F2?style=flat-square)](https://discord.indevlin.com)
+
+Builds static websites from Markdown, and publishes them on a schedule. One
+program does both jobs: the site engine, and a client for running sites, as a
+window, a terminal interface and commands.
+
+![Pages in their folders, with a page's form](https://raw.githubusercontent.com/indevlin/pressroom/main/docs/images/pages.png)
+
+- Accessible and responsive by default: every built-in theme works on phones,
+  tablets and desktops, with a keyboard and with a screen reader, and keeps
+  text readable in the brand's colours. See [Themes](Themes#accessible-and-responsive).
+- Eight themes built in, each starting a site with sample pages: `standard`
+  (pages, news, lists, catalog), `blog`, `docs`, `portfolio`, `event`,
+  `landing`, `restaurant` and `webcomic`. Themes inherit from each other, and
+  a site can override any part.
+- Folders, nested categories, tags and any other taxonomy; feeds, sitemap,
+  responsive images.
+- Publish and expiry times in front matter. Sections can also publish to a
+  cadence ("Mondays and Thursdays at 09:00") in sequence order.
+- Content types: each kind of page has its own front matter fields.
+- A catalog, one brand shared with other applications, and a set of icons.
+- Videos from YouTube, Twitch, TikTok, Instagram and Vimeo; pages from
+  [Cutaway](https://github.com/indevlin/cutaway).
+- Publishing to any web host by SFTP, or to your own server on a schedule.
+- Upload ahead of time. A page that isn't due leaves no trace on the public
+  site: no page, no images, no mention in feeds or lists.
+
+| | |
+|---|---|
+| ![A site with the webcomic theme](https://raw.githubusercontent.com/indevlin/pressroom/main/docs/images/site-comic.png) | ![A site with the standard theme and a catalog](https://raw.githubusercontent.com/indevlin/pressroom/main/docs/images/site-shop.png) |
+| ![Categories inside one another](https://raw.githubusercontent.com/indevlin/pressroom/main/docs/images/categories.png) | ![What goes live when](https://raw.githubusercontent.com/indevlin/pressroom/main/docs/images/schedule.png) |
+
+## Built with Pressroom
+
+- [indevlin.com](https://www.indevlin.com): software, with a catalog and the `standard` theme
+- [kumocrew.org](https://kumocrew.org): a comic, with the `webcomic` theme and films from Cutaway
+
+## Install
+
+Download the archive for Linux, Windows or macOS from the
+[releases page](https://github.com/indevlin/pressroom/releases), unpack it, and run
+`pressroom`. With nothing after it, it opens the window.
+[Getting started](Getting-started) has the details for each system.
+
+## Quick start
+
+In the window: **New site**. Or:
+
+```sh
+pressroom init ~/sites/strip 'My Strip' --theme webcomic --url https://example.com/ --timezone America/Chicago
+cd ~/sites/strip
+pressroom new comic 'First page' --media ~/art/page-1.png
+pressroom queue                        # give it the next free time
+pressroom preview                      # http://127.0.0.1:1313/
+pressroom push
+```
+
+## Documentation
+
+Start at [docs/index.md](Contents). The same pages are in the window's Help
+menu, under `?` in the terminal interface, in `pressroom help`, and on the
+[wiki](https://github.com/indevlin/pressroom/wiki).
+
+Pressroom can also be part of another application:
+[docs/plugins.md](Plugins-and-embedding#embedding).
+[Proprietor](https://github.com/indevlin/proprietor) is one.
+
+## Building and testing
+
+```sh
+git clone https://github.com/indevlin/pressroom.git
+cd pressroom
+scripts/build.sh --deps                # one binary, in dist/
+python3 -m pytest
+```
+
+On Windows, `scripts\build.ps1 -Deps`. The options, and how releases are made, are in
+[docs/building.md](Building-it). The push tests run the server script in a temporary
+folder and need `rsync`.
+
+## Questions and bugs
+
+Bugs and ideas go in [GitHub issues](https://github.com/indevlin/pressroom/issues/new/choose); questions are welcome on the
+Indevlin Discord, **[discord.indevlin.com](https://discord.indevlin.com)**, or by email to
+support@indevlin.com. Run it with `--debug` to get a log to attach: it leaves out passwords,
+tokens and keys. See [CONTRIBUTING.md](https://github.com/indevlin/pressroom/blob/main/CONTRIBUTING.md) and [docs/problems.md](Problems-and-bug-reports).
+
+## License
+
+Pressroom is open source, under the [MIT License](https://github.com/indevlin/pressroom/blob/main/LICENSE). What it's built on keeps its own
+licenses, listed in [THIRD-PARTY-NOTICES.md](https://github.com/indevlin/pressroom/blob/main/THIRD-PARTY-NOTICES.md).
+It comes with no warranty and no liability: see [DISCLAIMER](https://github.com/indevlin/pressroom/blob/main/DISCLAIMER).

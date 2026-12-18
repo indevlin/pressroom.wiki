@@ -1,0 +1,140 @@
+# pressroom CHANGELOG
+
+Last updated: 20261218
+
+---
+
+## Released in 20261218
+
+**20261218: Initial Public Release.** Everything below is part of it.
+
+### Added: six new themes
+- `blog`, `docs`, `portfolio`, `event`, `landing` and `restaurant`, each starting a site with sample pages, pictures, a menu and a front page that builds as it is. See docs/themes.md.
+- A theme can add styles (`css`), choose the front page's blocks (`home`), and give new sites pages, pictures and settings (`[starter]` and a `starter/` folder).
+- Template filters `toc` and `ics_date`.
+
+### Changed: accessible and responsive
+- Every built-in theme is checked for accessibility at phone, tablet and desktop widths, and reflows without sideways scrolling.
+- `standard`: one main heading per page, headings in order, a labelled menu button for screen readers, focus rings, less motion when the system asks, long words wrap.
+- Code blocks that scroll can be reached with the keyboard.
+- Text on accent buttons and quiet text are worked out from the brand's colours to stay readable, unless brand.toml sets `on-accent` or `muted`.
+
+### Added: light and dark
+- **View → Colours** chooses Light, Dark or the system's setting, in the window. `PRESSROOM_THEME` does the same for one run.
+- The tree in **Pages** and the catalog has the same look and behaviour as Cutaway's.
+
+### Added: a log to send with a problem
+- `--debug` (or `PRESSROOM_DEBUG=1`) writes everything Pressroom does to a log file, and says where, leaving out passwords, keys, tokens and other secrets. See docs/problems.md.
+
+### Added: disclaimer
+- **Help → About** and the new DISCLAIMER file say Pressroom comes with no warranty and no liability.
+
+### Fixed
+- `check` read a media field holding one file name as a list of letters.
+
+### Changed: the window is the default
+- `pressroom` with nothing after it opens the window, from the source and as a binary. With no desktop, as over SSH, it lists the commands.
+
+### Added: a credit in the footer
+- Both themes end the footer with **Built with Pressroom**. `credit = false` in site.toml, or **Site settings**, leaves it out. Templates have `pressroom.name` and `pressroom.url`.
+
+### Changed: open source
+- Pressroom is under the MIT License.
+- Releases for Linux, Windows and macOS are built on GitHub, with checksums.
+- The documentation has pictures, in the Help window too, and is copied to the wiki.
+
+### Changed: builds
+- A build is kept only after it has run a few commands and opened its window.
+- The macOS build is an application. On Windows a double-click shows no console, and commands in a terminal print as before.
+- On Linux the binary uses the system's own font libraries, so a newer system's font settings work.
+- Files and output are UTF-8 on every system.
+
+## Released in 20261216
+
+### Added: folders
+- **Pages** shows everything in `content/` as a tree, posts included, with each page's own fields. Folders can be made, and pages and folders moved by dragging, renamed, copied and deleted.
+- A published page that moves has its old address added to its `aliases`, and redirects. A folder does this for everything in it.
+- A folder with no page of its own gets one on Save.
+- Commands: `tree`, `folder`, `move`, `rename`, and `new --folder`. In the terminal interface, `x` moves a page.
+
+### Added: categories and tags
+- Every page's form has the site's categories and tags. Before, only posts had tags, and nothing had categories.
+- **Categories and tags** in the sidebar makes, describes, renames, joins, nests and deletes them, and files pages under them. `labels` does the same as a command, and `l` sets a page's in the terminal interface.
+- A category can be inside another: `Projects/Garden` is at `/categories/projects/garden/`, and counts under Projects too. `nested` in site.toml says which taxonomies do this; a `/` in a category's name now has this meaning.
+- `content/categories/NAME/_index.md` gives a category a description and text.
+
+### Changed
+- The catalog is one tree with the items in their categories. Dragging moves an item, and its old address redirects.
+- What is deleted in the window goes to the wastebasket if the computer has one.
+- `scripts/build.sh` and `build.ps1` put the binary, an archive and its checksums in `dist/`, as `Pressroom-VERSION-PLATFORM`. It's only installed with `--install`; before, it always was. `--deps`, `--check`, `--clean` and `--no-archive` are the same on every platform.
+- A page's old address never replaces another page that is there now; `check` says so.
+
+### Fixed: old styles after a push
+- Pages load styles, scripts and images with a version that changes when the file does, so no cache serves an old copy.
+
+### Fixed
+- `.htaccess` and `.well-known/` in `static/` are published. They were left out of the build, and `push` removed them from the server.
+
+### Added: a window
+- `pressroom gui`: pages and every content type, catalog, brand, icons, schedule, publishing and settings, with a Help menu.
+- A preview, publishing and the import of films run beside it without blocking it.
+
+### Added: catalog and brand
+- Both are parts of Pressroom now, turned on with `plugins = ["brand", "catalog"]`. `brand` in site.toml points a site at a brand folder it shares with another application.
+- Fields Pressroom doesn't know, such as costs, are kept in a catalog item and never published.
+
+### Added: icons in full
+- The icons are drawn from their sources when they're used. `pressroom glyphs` lists them, and `glyphs add` puts one in the site as a file.
+- A site can have its own in `site/glyphs/`.
+
+### Added: films from Cutaway
+- `pressroom cutaway PATH` makes pages from a scene or a whole project, with poster, transcript, cast and the film's address. Addresses can be looked up on a YouTube channel or playlist by title.
+
+### Added: videos from Twitch, TikTok, Instagram and Vimeo
+- Beside YouTube, in media fields and with the `video` shortcode. Upright videos get an upright frame, and a YouTube link's start time is kept.
+
+### Added: publishing by SFTP
+- `target = "sftp://user@host/folder"` publishes to any web host, with no rsync or ssh installed. Only changed files are sent.
+
+### Added: documentation
+- docs/index.md, in the window's Help menu, under `?` in the terminal interface, and as `pressroom help`.
+- The terminal interface also has settings, icons, the import from Cutaway and switching between sites.
+
+### Added: an interface for other applications
+- `pressroom.api` lists the panels, actions, settings, commands and help an application shows for its own projects, with a version it can check.
+
+### Changed
+- Built sites no longer name the program that made them.
+- `push` to a plain folder asks first, as it does for a server. `--yes` skips it.
+- `publish` is another name for `push`, and `serve` for `preview`.
+- The build scripts use the active Python environment, and there is one for Windows.
+- `init` accepts a title with a colon in it.
+
+---
+
+## Released in 20261215
+
+### Added: a walkthrough
+- docs/workflow.md takes a site from `init` to a scheduled episode. Tests run it and check every command in the documentation.
+
+### Added: YouTube panels
+- A panel's `src` can be a YouTube link, which plays in the page. `new --media` and `add` take links, and `--poster` gives the video its picture and the page its thumbnail.
+- `check` reports a video with no picture, and a `csp` that would block the player.
+
+### Added: the site engine
+- Markdown with shortcodes, taxonomies, feeds, sitemap, responsive images and a live preview, as a package of its own.
+- Themes can build on a parent theme and carry their own content types. `standard` and `webcomic` are built in.
+- Pages can be folders (`index.md`) with their files beside them.
+- Sections have an order, and their pages know the first, previous, next and last. A section with a `sequence` key also gets `pages.json`.
+- Feed items can have a template, and their links are absolute.
+- The preview answers range requests, so video can be scrubbed.
+
+### Added: scheduled publishing
+- `publish` and `expire` in front matter, in the site's timezone. A page that isn't live is left out of the build completely, with its files.
+- `[sections.NAME] cadence` and the `queue` command, which fills the next free times in sequence order.
+- `push` uploads a copy of the site for each publish time; `pressroom-host` on the server switches between them, keeps earlier pushes and rolls back.
+
+### Added: the client
+- Commands for creating, scheduling, checking, previewing and pushing content, and a full-screen interface.
+- `server setup` installs the server script and its cron entry; `server vhost` prints Apache configuration.
+- `scripts/build.sh` builds a single binary.
