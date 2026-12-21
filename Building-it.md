@@ -1,10 +1,16 @@
 ## From the source
 
 ```sh
-git clone https://github.com/indevlin/pressroom.git
+git clone --recurse-submodules https://github.com/indevlin/pressroom.git
 cd pressroom
 scripts/build.sh --deps
 ```
+
+The window, its look, Help and the debug log come from
+[indevlin-appkit](https://github.com/indevlin/indevlin-appkit), in `vendor/indevlin-appkit`;
+site.toml, front matter, the catalog, the brand and Cutaway's manifests are defined in
+[indevlin-conduits](https://github.com/indevlin/indevlin-conduits), in `vendor/indevlin-conduits`.
+In a copy cloned without them, `git submodule update --init` fetches both.
 
 `python3 run.py` runs it without building: with nothing after it the window, else a
 command. It needs the packages that `--deps` installs, and Python 3.11 or later.

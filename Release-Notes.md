@@ -1,8 +1,47 @@
 # pressroom CHANGELOG
 
-Last updated: 20261218
+Last updated: 20261221
 
 ---
+
+## Released in 20261221
+
+### Changed: formats defined in indevlin-conduits
+- site.toml, front matter, page addresses, the catalog, the brand and Cutaway's manifests are defined in [indevlin-conduits](https://github.com/indevlin/indevlin-conduits), a submodule in `vendor/indevlin-conduits`, which Proprietor, Cutaway and Indevlin Game Studio use too. The catalog and the brand are Proprietor's formats; Pressroom shows them on the website and edits them.
+- site.toml, catalog.toml and brand.toml start with `format = 1`, and catalog items keep `format: 1`. A file stamped with a newer format is still read, and is not written over: saving says the program needs updating. Files without a stamp are format 1.
+- A catalog item's page names the materials of its recipe, by label, when it has one; the listing's otherwise. Proprietor used to add that itself.
+- The terminal interface's questions and Help come from indevlin-appkit.
+
+### Changed: the window is built on indevlin-appkit
+- The window, its look, Help, the `help` command and the debug log come from [indevlin-appkit](https://github.com/indevlin/indevlin-appkit), a submodule in `vendor/indevlin-appkit`, shared with Cutaway, Proprietor and Indevlin Game Studio. Clone with `--recurse-submodules`, or run `git submodule update --init` in a copy that has none.
+- In dark colours the sidebar's icons are drawn light; they were drawn in the light colours' ink. Checkboxes are drawn in the palette's colours, and the drop-down arrow in its muted ink.
+- For an application that hosts Pressroom, interface 3 (`api.require(3)`): colours, `icon` and `start` are in `indevlin.appkit.gui.style`, with Pressroom's palettes given by importing `pressroom.gui` and `pressroom.gui.look.start(argv)`; `debuglog`, `helpdocs` and `gui.threads`, `gui.tree` and `gui.help` moved to `indevlin.appkit`. `Shell` takes an `indevlin.appkit.App` as `APP` in place of `NAME`, `VERSION`, `ABOUT` and `DISCLAIMER`, and builds its menus from `host_menus()`, `view_entries()` and `help_entries()`.
+
+### Added
+- `[deploy] csp = "auto"` works out the Content-Security-Policy from what the pages use: YouTube players and posters, other sites' pictures, and `analytics = "cloudflare"`. `check` names each address a hand-written policy blocks and the directive it belongs in.
+- `pressroom server apply`, and **Re-deploy server settings…** in **Publish**, write the server's site configuration again from site.toml, show what changes, test it with Apache and reload; Apache refusing it keeps the old one. `push` says when the server's settings are older than site.toml's.
+- With `tls = "cloudflare"`, Pressroom writes its own Cloudflare file (`/etc/apache2/pressroom-cloudflare.conf`) so visitors' real addresses are logged; `proxy_include` is only needed for another file.
+- Trying a theme: **Try in preview** beside the theme in **Settings**, or `pressroom preview --theme NAME`, shows it without saving. Saving a new theme offers its sample pages and settings, and `pressroom theme NAME` does the same from a terminal (`--no-samples` only switches).
+- The brand's mark is the site's icon, and `header_logo = true` puts the logo with its name in the header. docs/brand.md lists where each is used.
+- 81 more glyphs in the same style: media, travel, weather, food, tools, devices, money, nature and more.
+- The marks of 82 social, creator, shop and gaming platforms come with Pressroom, from Simple Icons, each listed with its owner's guidelines; THIRD-PARTY-NOTICES.md credits them. `pressroom glyphs brand NAME FILE --kit URL` adds one from its owner's kit, for the few Simple Icons doesn't have.
+- The `business` shortcode shows each social link's mark beside it.
+- A page's picture, for lists and shared links, is worked out once: its thumbnail, else the first video's poster, else the picture YouTube or Vimeo shows for the video, linked so a change there comes through at the next build. Blog and portfolio cards and every theme's shared-link picture use it.
+- **Thumbnail** in the page form, for pages with pictures or videos; blank follows the poster.
+- `workshop` theme, for a maker or small shop: pieces with photos, prices and whether each is available, made to order or sold; how the work is made; commissions. With the catalog on, its featured items lead the front page.
+- `search = true` builds a search page at `/search/` over every page's words and transcripts. It runs in the visitor's browser, from disk too, and sends nothing anywhere.
+- Tests run on Linux, Windows and macOS on every push to dev and main.
+
+### Changed
+- The front page's Recent Articles lists pages inside a section, not the site's own pages at the top such as About and Contact.
+- Recent News leaves out "Full Story" when the summary already holds the whole post.
+- `thumb` is no longer copied from the poster, and Cutaway's import gives YouTube and Vimeo videos no poster of their own, so both follow the video site's picture. `check` asks for a poster only for Twitch, TikTok and Instagram videos.
+- Every theme's page title sits in the same thin band, the date and author under it.
+- Cutaway's import is gone from Pressroom's window and terminal screen: Cutaway's **Export to Pressroom site…** runs `pressroom cutaway` instead, which stays for scripts.
+
+### Fixed
+- Saving another theme in **Settings** cleared the old theme's front-page blocks, so the new one's front page shows.
+- Projects page on sites using raw `<section>` blocks: a heading straight after the tag needs a blank line, as docs/troubleshooting.md now says.
 
 ## Released in 20261218
 

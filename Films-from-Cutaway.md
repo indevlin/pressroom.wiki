@@ -8,13 +8,14 @@ pressroom cutaway ~/films/strip --channel https://www.youtube.com/@example
 pressroom cutaway ~/films/strip/scenes/low-tide --url https://youtu.be/aBcDeFgHiJk
 ```
 
-Or **Website > Import from Cutaway…**, which lists the scenes first. Cutaway
-writes the files when it renders, and `cutaway export` writes them again.
+In Cutaway, **Export to Pressroom site…** does the same for the project or scene
+you have open: it asks which site, and runs this command there. Cutaway writes the
+files when it renders, and `cutaway export` writes them again.
 
 ## What each scene becomes
 
 A page in its own folder, with the scene's title, number, description, tags,
-cast, transcript and poster. The film is, in this order:
+cast and transcript. The film is, in this order:
 
 1. the address given here, with `--url` or typed in the table
 2. the address Cutaway knows (`cutaway link`)
@@ -22,7 +23,9 @@ cast, transcript and poster. The film is, in this order:
 4. with `--film`, the film itself, copied into the page
 5. nothing yet: the page is made, and says so when you check it
 
-Stills, for a scene with no film, are copied in as pictures.
+Stills, for a scene with no film, are copied in as pictures. The scene's poster
+is copied in for a film file or a Twitch, TikTok or Instagram video; YouTube and
+Vimeo videos show the picture those sites have, which follows any change made there.
 
 Import again at any time: the page is found again and updated. What you wrote
 in it stays, and only empty fields are filled. `--refresh` takes the title,

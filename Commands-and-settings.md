@@ -10,6 +10,7 @@ In the order they're used: [a comic, start to finish](From-nothing-to-a-publishe
 | `init FOLDER TITLE [--theme T] [--url U] [--timezone Z] [--plugins brand,catalog]` | starts a site |
 | `sites [list \| add FOLDER \| remove NAME]` | the sites this computer knows |
 | `themes`, `types` | what this site can use |
+| `theme [NAME] [--no-samples]` | lists themes, or switches to one and adds its sample pages and settings where the site has none; `--no-samples` only switches |
 | `new TYPE TITLE [--set KEY=VALUE]… [--media FILE…] [--poster IMAGE] [--publish WHEN] [--folder FOLDER] [--draft] [--no-edit]` | writes a page, numbers it, copies its files in, opens the editor. A FILE can be a link to a [video](Videos-from-elsewhere) |
 | `tree` | the site's folders and pages |
 | `folder PATH [TITLE]` | makes a [folder](Folders-categories-and-tags) |
@@ -25,14 +26,15 @@ In the order they're used: [a comic, start to finish](From-nothing-to-a-publishe
 | `cutaway PATH [--url URL] [--channel URL] [--film] [--refresh]` | makes or updates pages from [Cutaway](Films-from-Cutaway) |
 | `settings [KEY [VALUE]]` | shows or changes [settings](#site-settings) |
 | `glyphs [list WORDS \| add NAME… \| check]` | the [icons](Icons) |
+| `glyphs brand NAME FILE [--kit URL]` | adds a platform's mark from its owner's kit ([Brand marks](Brand-marks)) |
 | `catalog [list \| migrate]` | the [catalog](Catalog) |
 | `brand [show \| check \| css]` | the [brand](Brand) |
 | `check` | missing fields, files and alt text; build warnings |
-| `preview`, `serve` `[--port N] [--no-open]` | rebuilds as you save; shows drafts and scheduled pages |
+| `preview`, `serve` `[--port N] [--no-open] [--theme T]` | rebuilds as you save; shows drafts and scheduled pages; `--theme` tries a theme without saving it |
 | `build [--local] [--at WHEN]` | into dist/site; `--at` builds the site as it will be then |
 | `push`, `publish` `[--dry-run] [--yes]` | publishes, scheduled pages included |
 | `status`, `log`, `rollback` | what the server is serving, its record, the previous push |
-| `server setup`, `server vhost` | installs the scheduler; prints Apache configuration |
+| `server setup`, `server vhost`, `server apply` | installs the scheduler; prints the Apache configuration; re-deploys it to the server and reloads Apache |
 | `doctor` | checks the tools, the site and the server |
 | nothing, or `gui [SITE]` | [the window](The-window) |
 | `tui` | [the terminal interface](The-terminal-interface) |

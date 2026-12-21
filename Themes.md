@@ -64,6 +64,7 @@ built on `standard`, so its blocks, catalog, brand and settings all work too.
 | `event` | A conference, festival or meetup |
 | `landing` | One product or service on one page |
 | `restaurant` | A restaurant, café or bar |
+| `workshop` | A maker or small shop: pieces, prices, commissions |
 | `webcomic` | A comic, episode by episode |
 
 ## Accessible and responsive
@@ -231,6 +232,49 @@ dishes:
 front page has the first dishes of each section, opening hours, and where to
 find you; the phone number can be tapped to call.
 
+## workshop
+
+![The workshop theme on a desktop and a phone](https://raw.githubusercontent.com/indevlin/pressroom/main/docs/images/theme-workshop.png)
+
+For a maker or a small shop. The pieces are in `content/work/`, each in its own
+folder with its photos:
+
+```yaml
+title: Walnut bowl
+description: A turned bowl, wide and shallow.
+photos:
+  - { src: photo.webp, alt: "The bowl from above" }
+price: 120
+status: Available        # Available, Made to order or Sold
+materials: [Black walnut, Oil finish]
+size: 30 cm across
+featured: true           # first on the front page
+```
+
+`/work/` shows them in a grid, sold ones last. A piece's page has its photos,
+price, materials and size, and a button that writes to `email` about it. The
+front page has a picture, three pieces (featured first), how the work is made,
+and commissions, all from site.toml:
+
+```toml
+[params.shop]
+image = "/images/workshop.webp"
+image_alt = "What the picture shows"
+email = "hello@example.com"
+currency = "$"
+process = [
+  { title = "Choosing the wood", text = "…" },
+  { title = "Shaping by hand", text = "…" },
+]
+[params.shop.commission]
+text = "What to ask for, and what happens next."
+label = "Ask about a commission"
+url = ""                 # else an email to `email`
+```
+
+With the catalog on, the front page shows the catalog's featured items instead
+of `work/`'s.
+
 ## webcomic
 
 ![A site with the webcomic theme](https://raw.githubusercontent.com/indevlin/pressroom/main/docs/images/site-comic.png)
@@ -243,15 +287,15 @@ episodes, and feeds that carry the panels.
 - **Panels**: `panels` in front matter, images, films or links to videos elsewhere, top to
   bottom. Each has `src`, `alt`, and optionally `title`, and for video `poster`
   and `captions` (WebVTT). A YouTube video plays in the page, with the picture
-  YouTube has for it; `poster` is for lists. A site with a `csp` needs `frame-src https://www.youtube-nocookie.com` in it.
+  YouTube has for it; `poster` is for lists. A site with a hand-written `csp` needs `frame-src https://www.youtube-nocookie.com` in it; `csp = "auto"` adds it.
 - **Facts beside the episode**: `[params] facts`, a list of `{ key, label }`.
   Any front matter key works. One that's also a taxonomy links to its pages.
 - **Transcript**: `transcript` in front matter, Markdown.
 - **Cast**: pages in `content/cast/`, matched to the `characters` taxonomy by
   title. `portrait` is their picture, best upright, and `role` a line under the
   name.
-- **Thumbnails**: `thumb`, else the first panel or its poster. `thumb` is also
-  the picture for shared links, else `[params] image`.
+- **Thumbnails**: the page's picture, as in [Videos](Videos-from-elsewhere#the-pages-picture).
+  It's also the picture for shared links, else `[params] image`.
 
 To restyle it, add `static/res/site.css` and set the variables at the top of
 webcomic.css (`--ground`, `--stage`, `--ink`, `--muted`, `--line`, `--accent`,
