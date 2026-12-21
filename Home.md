@@ -1,7 +1,7 @@
 # Pressroom
 
 [![Release](https://img.shields.io/github/v/release/indevlin/pressroom?style=flat-square)](https://github.com/indevlin/pressroom/releases)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-blue?style=flat-square)](Getting-started)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-blue?style=flat-square)](Getting-started)
 [![License](https://img.shields.io/github/license/indevlin/pressroom?style=flat-square)](https://github.com/indevlin/pressroom/blob/main/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Indevlin-5865F2?style=flat-square)](https://discord.indevlin.com)
 
@@ -42,7 +42,7 @@ window, a terminal interface and commands.
 
 ## Install
 
-Download the archive for Linux, Windows or macOS from the
+Download the archive for Linux or Windows from the
 [releases page](https://github.com/indevlin/pressroom/releases), unpack it, and run
 `pressroom`. With nothing after it, it opens the window.
 [Getting started](Getting-started) has the details for each system.
